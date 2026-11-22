@@ -25,3 +25,4 @@ Project: Early Autism Screening Using Interpretable Machine Learning Models and 
 | 17_implementation.md | Implementation: what was done in which file | 2 |
 | 18_tables_and_columns.md | Every table and figure in the paper: what each column means | 15 |
 | 19_notebooks.md | The notebooks, one by one | 15 |
+| 20_metrics_worked_example.md | The measures, calculated step by step with a real-world example | worked example |
