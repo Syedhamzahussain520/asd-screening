@@ -25,8 +25,12 @@ ASDTests app by F. Thabtah:
 * Adolescents – AQ-10 Adolescent, 104 records (UCI)
 * Adults – AQ-10 Adult, 704 records (UCI)
 
-Two further datasets (Saudi toddlers, Kaggle adults) were used only to test whether the
-models work on data from a different source.
+Two further datasets (Saudi toddlers, Kaggle adults) were used only to test the models on a second
+source. The Kaggle adult data is synthetic, which means it was made by a computer from the UCI adult
+data. So it is not a fully independent source.
+
+Exact copies of a record and records with a missing or impossible age were removed before training.
+The **Model Performance** page shows how many.
 """)
 
 st.header("Method")
@@ -35,8 +39,14 @@ Logistic Regression, Random Forest, XGBoost, LightGBM, the Explainable Boosting 
 and TabPFN were compared in the same way for each age group. Care was taken that no information from the
 test data reached the models during training (this problem is called *leakage*). With the full questionnaire
 a model can simply learn the scoring rule, so the models were also tested with only 4, 6 or 8 of the questions
-and with 5–20% of the answers changed at random. The **Model Performance** page shows both. The explanations
-use SHAP values, which show how much each answer moved the model's number up or down for this person.
+and with 5–20% of the answers changed at random. The **Model Performance** page shows both.
+
+In training, the two classes were made the same size with SMOTENC, a method that adds made-up records of the
+smaller class. All models were also trained without it, and the results were almost the same.
+
+The explanations use SHAP values, which show how much each answer moved the model's number up or down for
+this person. For the EBM these are the same numbers as the model's own scores, measured from the average
+person in the data.
 """)
 
 st.header("Limitations")

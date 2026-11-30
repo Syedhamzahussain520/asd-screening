@@ -202,7 +202,7 @@ Answers RQ3: which questions drive the predictions, and do SHAP, LIME and the EB
 
 **Main loop.** For each group, 5 folds repeated 2 times give 10 splits. In each split the SMOTENC + EBM pipeline is fitted on the training part, the three methods are run on the same test rows, and the mean absolute effect per input is stored for each method. The loop also runs a check: the EBM scores are moved to the same starting point as SHAP (the background average) and the largest difference from the SHAP values is recorded.
 
-**2. Is SHAP independent of the EBM?** A table of that largest difference per group. It is zero apart from rounding error, so for this additive model SHAP gives back the EBM's own numbers. Their agreement is a consistency check, not separate evidence.
+**2. Is SHAP independent of the EBM?** A table of that largest difference per group. It is zero apart from rounding error, so for this additive model SHAP gives back the EBM's own numbers. Their agreement is a check of the code, not separate evidence. A second small table shows the earlier comparison, in which the EBM kept its own starting point: the rankings then agree less (ρ = 0.65 for toddlers and 0.67 for adults).
 
 **3. Importance per method and age group.** Each method is scaled to sum to 1 in every split and averaged over the splits, saved as `results/tables/feature_importance.csv`, and drawn as a 2×2 grid of heatmaps, saved as `fig_importance_by_method`.
 
@@ -238,3 +238,19 @@ Makes the task harder in two practical ways so the models can be told apart: a r
 **Figures.** `lines(frame, xlabel, title, filename)` draws a 2×2 grid, one panel per group, with one line per model. Called twice: ROC-AUC against the number of questions (`fig_reduced_questions`) and against the noise level (`fig_noise`).
 
 **What this shows.** Markdown with the findings for both settings and how they relate to the full-questionnaire result.
+
+---
+
+## 09_without_smotenc.ipynb
+
+Checks whether SMOTENC changes the results. The six models are trained again on the same 15 test folds, with the same grids, but without the SMOTENC step.
+
+**1. What SMOTENC does to the training data.** A small table: the share of positive cases in each age group, next to the 50% that every model sees in training when SMOTENC is used.
+
+**2. The same models, without SMOTENC.** `get_classifier(name)` returns the same models and grids as notebook 05. `make_pipeline(name)` is the same pipeline with the SMOTENC step left out. `fit(name, X, y)` tunes with an inner stratified 3-fold split. The loop runs the 15 folds for every group and model and saves `cv_folds_no_smotenc.csv` and `cv_predictions_no_smotenc.csv`.
+
+**3. With and without SMOTENC.** `ece(y, prob, bins=10)` is the same function as in notebook 06. `summary(folds, preds)` gives the mean ROC-AUC, recall and Brier score over the folds and the ECE over all predictions. The two runs are joined side by side and saved as `smotenc_calibration.csv`.
+
+**4. Wrong predictions without SMOTENC.** False positives and false negatives summed over the 15 folds, for both runs.
+
+**5. What this shows.** Markdown with the findings: the two runs are almost the same, the order of the models by calibration does not change, and SMOTENC was not needed for these data.

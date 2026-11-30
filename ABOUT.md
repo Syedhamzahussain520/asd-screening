@@ -138,7 +138,7 @@ All figures are made at the width of a two-column paper (3.5 in for one column) 
 ### Step 7. Explainability (notebook 07)
 
 - **One model, three explanations.** A purely additive EBM is trained and its predictions on held-out rows are explained three ways: the EBM's own term scores (exact, read from the model), SHAP values (permutation form, model-agnostic) and LIME weights. All three use the same test rows and the same scale (log-odds), and the whole comparison is repeated over 10 train/test splits.
-- **Comparing the methods.** Each method's importances are scaled to sum to one and compared per group. Agreement is measured on the ten questions only, with Spearman rank correlation and the overlap of the two top-5 sets, reported as the mean and spread over the splits and compared with the 2.5 shared questions that two random rankings would give. For an additive EBM, SHAP reproduces the model's own scores, so EBM–SHAP agreement is treated as a consistency check and only LIME as an independent view. The personal details are excluded from the agreement measure because every method ranks them near zero.
+- **Comparing the methods.** Each method's importances are scaled to sum to one and compared per group. Agreement is measured on the ten questions only, with Spearman rank correlation and the overlap of the two top-5 sets, reported as the mean and spread over the splits and compared with the 2.5 shared questions that two random rankings would give. For an additive EBM, SHAP reproduces the model's own scores once both are measured from the same starting point, so the EBM scores are centred on the SHAP background rows. EBM–SHAP agreement is then exact (ρ = 1) and is treated as a check of the code, and only LIME as an independent view. The personal details are excluded from the agreement measure because every method ranks them near zero.
 - **Reading the result.** Because the true rule weights all ten answers equally, the rankings describe where in this sample the answers vary near the cut-off, not which question is clinically most important. They are presented as support for explaining an individual prediction, not as a finding about autism.
 
 ### Step 8. Harder settings (notebook 08)
@@ -148,7 +148,14 @@ All figures are made at the width of a two-column paper (3.5 in for one column) 
 - **Noisy answers.** Models trained on clean data are tested after 5%, 10% or 20% of the test answers have been flipped at random, as would happen with careless or inconsistent answering.
 - **Set-up.** Six models, stratified 5-fold cross-validation repeated twice, fixed hyperparameters taken from the tuning in step 5, SMOTENC inside the pipeline as before. ROC-AUC, recall, accuracy and Brier score are recorded per fold.
 
-### Step 9. Web tool (app/)
+
+### Step 9. Without SMOTENC (notebook 09)
+
+- **Why.** SMOTENC is applied in every training fold, with no threshold, and makes the two classes the same size. A model trained on 50/50 data can give shifted probabilities on test folds that keep the real class balance, so part of the calibration differences between models could come from the resampling.
+- **What is done.** The six models are trained again on the same 15 test folds and with the same grids, but without the SMOTENC step. ROC-AUC, recall, Brier score and expected calibration error are compared with the main run.
+- **Result.** The two runs are almost the same: ROC-AUC moves by at most 0.006 and the calibration error by at most 0.023. The calibration differences between the models are therefore not an effect of resampling, and SMOTENC was not needed for these data.
+
+### Step 10. Web tool (app/)
 
 - **What it does.** A Streamlit app with three pages. The screening page asks the ten questions of the right questionnaire for the chosen age group, plus age, sex, jaundice at birth and family history, scores the answers exactly as the datasets do, and shows the model's probability of ASD traits next to the questionnaire score.
 - **Explanation with every result.** SHAP values are computed for the single submitted record against the background sample saved with the model, and shown as a bar chart of the eight answers that moved the estimate most, with a sentence naming the answers that raised and lowered it.

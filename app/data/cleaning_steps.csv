@@ -1,0 +1,7 @@
+,rows before,duplicates,age missing,age out of range,rows after,ASD traits %
+toddler,1054,81,0,0,973,70.9
+child,292,8,4,0,280,47.5
+adolescent,104,3,0,0,101,59.4
+adult,704,10,2,1,691,26.8
+toddler_saudi,506,63,0,0,443,69.1
+adult_kaggle,800,0,0,194,606,21.3
