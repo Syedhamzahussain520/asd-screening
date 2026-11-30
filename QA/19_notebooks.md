@@ -51,7 +51,7 @@ Only one difference is significant after correction: EBM and TabPFN against Rand
 It answers RQ3. It explains the same EBM in three ways (its own values, SHAP and LIME) and measures how well the three agree.
 
 **Q13. Section 2 "Is SHAP independent of the EBM?": what is checked?**
-The EBM scores are moved to the same starting point as SHAP, and the two are compared. The largest difference is practically zero. So SHAP gives back the EBM's own numbers.
+The EBM scores are moved to the same starting point as SHAP, and the two are compared. The largest difference is practically zero, and the two rankings are the same. So SHAP gives back the EBM's own numbers.
 
 ## Notebook 08: Harder settings
 
@@ -60,3 +60,11 @@ It tests the six models in two harder situations: with fewer questions and with 
 
 **Q15. Is noise added to the training data?**
 No. The models are trained on clean data. Noise is added to the test answers only. This is like a model in real use that meets careless answers.
+
+## Notebook 09: Calibration without SMOTENC
+
+**Q16. What does this notebook do?**
+It trains the six models again on the same 15 test folds, with the same settings to try, but without SMOTENC. Then it compares the two runs.
+
+**Q17. What did it find?**
+Almost no difference. ROC-AUC changed by at most 0.006 and the calibration error by at most 0.023. So SMOTENC is not the reason for the calibration differences between the models.

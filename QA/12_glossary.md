@@ -38,7 +38,7 @@
 
 **SMOTE.** Synthetic Minority Over-sampling Technique. It makes extra records for the smaller class. Example: 40 "yes" records become 100.
 
-**SMOTENC.** SMOTE for Nominal and Continuous. SMOTE for data with yes or no columns. It keeps answers as 0 or 1.
+**SMOTENC.** SMOTE for Nominal and Continuous. SMOTE for data with yes or no columns. It keeps answers as 0 or 1. Example: normal SMOTE could make an answer of 0.4. SMOTENC makes 0 or 1. Here it is used in every training fold, with no threshold.
 
 **LR.** Logistic Regression. A simple model that adds up weighted inputs.
 
@@ -62,15 +62,17 @@
 
 **F1-score.** One number that mixes precision and recall.
 
-**ROC-AUC.** Area under the ROC curve. 1.0 is perfect, 0.5 is guessing.
+**ROC-AUC.** Area under the ROC curve. 1.0 is perfect, 0.5 is guessing. Example: 0.99 means that in 99 of 100 pairs the positive person gets the higher number.
 
-**PR-AUC.** Area under the precision-recall curve. Useful when classes are unbalanced.
+**PR-AUC.** Area under the precision-recall curve. Useful when classes are unbalanced. Example: only 27% of adults are positive, so guessing gives about 0.27. Our models give 0.96 to 1.00.
 
-**Brier score.** How far the probabilities are from the truth. 0 is best.
+**Brier score.** How far the probabilities are from the truth. 0 is best. Example: the model says 0.9 and the truth is 1. The error is (0.9 - 1) squared = 0.01.
 
 **Calibration.** Whether the percentages can be trusted. Example: of people given 80%, about 80% are positive.
 
-**ECE.** Expected Calibration Error. The average gap between the predicted percentage and the truth.
+**ECE.** Expected Calibration Error. The average gap between the predicted percentage and the truth. Example: the model says 80% for ten people and six are really positive. The gap is 0.20.
+
+**Reference point.** The starting point that an effect is measured from. Example: a score of 8 is +3 from an average of 5, and +2 from an average of 6.
 
 **False positive.** The model says yes, but the truth is no. A false alarm.
 

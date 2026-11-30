@@ -40,3 +40,17 @@ The dataset description says so, and I checked it for every row. The rule matche
 
 **Q8. Which columns are given to the models?**
 The ten answers, age, sex, jaundice at birth and family history of autism. That is 14 inputs.
+
+**Q9. How many records were removed from each dataset, and why?**
+Only two reasons were used: exact duplicates, and a missing or out-of-range age. Nothing else was removed.
+
+| Dataset | Before | Duplicates | Age missing | Age out of range | After |
+|---|---|---|---|---|---|
+| Toddler | 1,054 | 81 | 0 | 0 | 973 |
+| Child | 292 | 8 | 4 | 0 | 280 |
+| Adolescent | 104 | 3 | 0 | 0 | 101 |
+| Adult | 704 | 10 | 2 | 1 | 691 |
+| Toddler, Saudi | 506 | 63 | 0 | 0 | 443 |
+| Adult, Kaggle | 800 | 0 | 0 | 194 | 606 |
+
+Example: the Kaggle adult data lost 194 records because the age was below 17, which is too young for the adult questionnaire.

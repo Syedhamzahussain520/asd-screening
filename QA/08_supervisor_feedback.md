@@ -1,6 +1,6 @@
 # 8. Supervisor feedback and how each point was handled
 
-The supervisor gave ten points on the paper. This file lists each one, what it means in easy words, and what was done.
+The supervisor gave ten points on the paper in the first round, and seven more in the second round. This file lists each one, what it means in easy words, and what was done.
 
 **Q1. Point 1: "The web tool contradicts your own finding." What does this mean and what was done?**
 Meaning: the paper says the scoring rule is 100% correct, but the tool showed a model number called "likelihood of ASD traits". That looked like a medical probability, which it is not.
@@ -28,3 +28,32 @@ Done: they are now described as a description only. Conclusions use the correcte
 
 **Q7. Did the main results change because of the feedback?**
 The model comparison did not change. No model was trained again. What changed is the explanation analysis (RQ3) and how carefully the cross-source result (RQ2) is described.
+
+## Second round of feedback
+
+**Q8. "The abstract contradicts Table VI." What does this mean and what was done?**
+Meaning: the abstract said SHAP gives the same values as the EBM, but the table showed a correlation of only 0.65 and 0.67 for two groups.
+Done: EBM and SHAP now use the same reference point. The correlation is 1.00 in every group. The abstract, the table and the text now say the same thing.
+
+**Q9. "Table III cannot support that EBM made no errors." What does this mean and what was done?**
+Meaning: the table showed only ROC-AUC and recall. False alarms cannot be seen in those two numbers.
+Done: a new table gives the false positives and false negatives of every model.
+
+**Q10. "SMOTENC and calibration." What does this mean and what was done?**
+Meaning: SMOTENC changes the share of positive cases in training. This could explain part of the calibration differences. The paper also did not say when SMOTENC is used.
+Done: the paper now says SMOTENC is used in every training fold with no threshold. All models were trained again without it. The results are almost the same, and both are in one table.
+
+**Q11. "Cleaning of the second sources." What does this mean and what was done?**
+Meaning: the Saudi and Kaggle datasets lost many records, but the paper only explained the cleaning of the main datasets.
+Done: the table of records now shows the number removed for each reason in all six datasets.
+
+**Q12. "Table I and the text disagree." What does this mean and what was done?**
+Meaning: the text said one study used a single split, but the table said "80/20 split with 5-fold CV".
+Done: every cell of the table was checked against the papers. That study reports all its scores from a single 80/20 split and uses 5-fold cross-validation only for tuning. Both places now say this.
+
+**Q13. "Existing Work compares methods, not results." What does this mean and what was done?**
+Meaning: the table showed how earlier studies worked, but not what scores they got.
+Done: the table has a new column with the best result each study reports, and the results of this study are in the last row. A paper on disagreement between explanation methods (Krishna and others) was added.
+
+**Q14. What was added to the supporting material?**
+The project lifecycle and tools, a Gantt chart and a risk table, ethics and regulation, sustainability, and a critical appraisal of the work.

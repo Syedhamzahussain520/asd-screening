@@ -1,7 +1,7 @@
 # 5. Results
 
 **Q1. What happened on the full questionnaire?**
-Logistic Regression, EBM and TabPFN reached a ROC-AUC of 1.000 for toddlers, children and adults. EBM made no errors at all in these three groups (2,919, 840 and 2,073 test cases).
+Logistic Regression, EBM and TabPFN reached a ROC-AUC of 1.000 for toddlers, children and adults. EBM made no false positive and no false negative in these three groups (2,919, 840 and 2,073 test cases). Logistic Regression made 4 wrong predictions, TabPFN 11 and Random Forest 221.
 
 **Q2. Why did three models get a perfect score?**
 Because the label is the questionnaire score compared with a cut-off. The scoring-rule baseline, with no machine learning, is also 100% correct. The models have learned the rule.
@@ -37,3 +37,13 @@ For toddlers, children and adults the chosen model makes no errors in any subgro
 
 **Q11. Which model is used in the web tool for each age group?**
 EBM for toddlers, children and adults. Logistic Regression for adolescents. TabPFN is not used in the tool, because it is too large for a free hosting service.
+
+**Q12. The main table shows only ROC-AUC and recall. How do you know EBM made no errors?**
+Recall only counts missed positive cases. It cannot show false alarms. So the paper also has a table of false positives and false negatives.
+Example: a model can have recall 1.000 and still mark healthy people as positive. That would show up as false positives.
+For toddlers, children and adults the EBM has 0 false positives and 0 false negatives.
+
+**Q13. Does SMOTENC change the results?**
+Almost not at all. All six models were trained again without SMOTENC, on the same 15 test folds.
+ROC-AUC changed by at most 0.006. The calibration error (ECE) changed by at most 0.013 for toddlers, children and adults, and at most 0.023 for adolescents.
+EBM stayed the best-calibrated model and Random Forest the worst. So the calibration differences come from the models, not from SMOTENC.
