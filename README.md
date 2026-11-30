@@ -20,7 +20,8 @@ asd-screening/
 │   ├── 05_model_training.ipynb           nested cross-validation, cross-source test, final models
 │   ├── 06_results.ipynb                  result tables, statistical tests, sanity and bias checks
 │   ├── 07_explainability.ipynb           SHAP vs LIME vs EBM (RQ3)
-│   └── 08_harder_settings.ipynb          reduced questionnaire and noisy answers
+│   ├── 08_harder_settings.ipynb          reduced questionnaire and noisy answers
+│   └── 09_without_smotenc.ipynb          the same models trained without SMOTENC
 ├── data/
 │   ├── raw/                              created by notebook 01 (not in the repository)
 │   └── processed/                        six cleaned CSV files, one per dataset
@@ -33,7 +34,8 @@ asd-screening/
 │   ├── pages/                            1_Screening.py, 2_Model_Performance.py, 3_About.py
 │   ├── questions.py                      questionnaire wording and scoring
 │   ├── models/                           trained models used by the app (written by notebook 05)
-│   └── data/                             summary tables shown in the app (written by notebooks 05 and 08)
+│   └── data/                             summary tables shown in the app (written by notebooks 03, 05, 06, 08 and 09)
+├── tests/test_checks.py                  checks on the data, the saved results and the app
 ├── .streamlit/config.toml                Streamlit settings
 ├── requirements.txt                      web app dependencies (what Streamlit Cloud installs)
 ├── requirements-research.txt             full environment for the notebooks
@@ -142,6 +144,7 @@ Close Jupyter with `Ctrl+C` in the Command Prompt window (twice if it asks for c
 | `06_results` | Builds the result tables from the saved folds, compares the models with the scoring-rule baseline, runs two sanity checks (shuffled labels, hold-out on the raw files), the Friedman and Nemenyi tests and the corrected resampled t-test, counts missed cases, summarises the cross-source test and checks recall by sex and ethnicity |
 | `07_explainability` | Trains an additive EBM per age group, explains the same predictions with SHAP, LIME and the EBM's own term importances, and measures how far the three rankings of the ten questions agree |
 | `08_harder_settings` | Re-compares the six models when only the 4, 6 or 8 most informative questions are available, and when 5–20% of the test answers are flipped at random |
+| `09_without_smotenc` | Trains the six models again on the same folds without SMOTENC and compares ROC-AUC, Brier score and calibration error with the main run |
 
 The processed CSV files, the EDA figures, the cross-validation tables and the trained models are all included in the repository, so any notebook can be opened and read without rerunning the ones before it. Notebooks 05 and 08 are the slow ones; each has a `RERUN` flag at the top, and with `RERUN = False` it loads its saved table from `results/tables/` instead of training again.
 

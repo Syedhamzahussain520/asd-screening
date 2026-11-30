@@ -5,7 +5,7 @@ import streamlit as st
 
 st.set_page_config(page_title="Model Performance", layout="wide")
 
-# result files made by notebook 05 and notebook 08
+# result files made by the notebooks (03, 05, 06, 08 and 09)
 DATA = Path(__file__).parents[1] / "data"
 GROUPS = ["toddler", "child", "adolescent", "adult"]
 
@@ -13,6 +13,9 @@ GROUPS = ["toddler", "child", "adolescent", "adult"]
 cv = pd.read_csv(DATA / "cv_summary.csv", header=[0, 1], index_col=[0, 1])
 cross = pd.read_csv(DATA / "cross_source.csv")
 chosen = pd.read_csv(DATA / "chosen_models.csv", index_col="group")
+cleaning = pd.read_csv(DATA / "cleaning_steps.csv", index_col=0)
+errors = pd.read_csv(DATA / "errors.csv", index_col=["group", "model"])
+smotenc = pd.read_csv(DATA / "smotenc_calibration.csv", index_col=["group", "model"])
 
 st.title("Model Performance")
 st.markdown("""
@@ -36,12 +39,30 @@ All of these go from 0 to 1. Higher is better, except for the Brier score.
 * **brier** – how far the model's percentages are from the truth. **Lower is better**, 0 is perfect.
 * **± value** – how much the result changed between the 15 tests. A small value means stable results.
 
+* **ECE** – Expected Calibration Error. The average gap between the model's percentage and what really happens. Example: the model says 80% for ten people and six of them are positive. The gap is 0.20. **Lower is better**, 0 is perfect.
+* **false positive (fp)** – the model says "ASD traits", but the questionnaire result is "no". A false alarm.
+* **false negative (fn)** – the model says "no", but the questionnaire result is "ASD traits". A missed case.
+
 Other words on this page:
 
-* **SMOTE** – Synthetic Minority Over-sampling Technique. When one class has far fewer records, it makes extra, similar records for that class, for training only. Example: 100 "no" and 40 "yes" records become 100 and 100.
+* **SMOTE** – Synthetic Minority Over-sampling Technique. It makes extra, similar records for the smaller class, until both classes have the same number of records. Example: 100 "no" and 40 "yes" records become 100 and 100.
+* **SMOTENC** – SMOTE for Nominal and Continuous data. It is SMOTE for yes/no answers. It keeps every answer as 0 or 1. In this project it is used in every round of training, for every age group. It is never used on the test data.
 * **EBM** – Explainable Boosting Machine, a model whose reasoning can be read directly.
 * **TabPFN** – Tabular Prior-data Fitted Network, a ready-trained model for small tables.
 """)
+
+st.subheader("Records in each dataset")
+st.markdown("""
+The table shows how many records each dataset had, how many were removed in cleaning and why. Exact copies
+of another record were removed. Records with no age, or with an age outside the range of the questionnaire,
+were also removed. No record was removed for any other reason.
+
+The last two datasets were used only for the test on a second source.
+""")
+st.dataframe(cleaning.rename(index={"toddler_saudi": "toddler (Saudi)", "adult_kaggle": "adult (Kaggle)"}, columns={
+    "rows before": "records before", "duplicates": "removed: duplicates", "age missing": "removed: no age",
+    "age out of range": "removed: age out of range", "rows after": "records after",
+    "ASD traits %": "ASD traits (%)"}), width="stretch")
 
 st.subheader("Model used by this app")
 st.markdown("For each age group the app uses the model that did best in the tests above.")
@@ -59,12 +80,44 @@ st.markdown("Average over the 15 tests, with the spread after the ± sign.")
 st.dataframe((means.round(3).astype(str) + " ± " + stds.round(3).astype(str)), width="stretch")
 st.bar_chart(means[["roc_auc", "recall", "f1"]])
 
+st.subheader("Wrong predictions")
+st.markdown("""
+The table counts the wrong predictions of each model for the age group chosen above. The counts are added
+up over the 15 tests, so each record is counted 3 times.
+
+A model with 0 false positives and 0 false negatives made no mistake at all.
+""")
+# fp = false alarms, fn = missed cases
+st.dataframe(errors.loc[group, ["fp", "fn", "tp", "tn"]].rename(columns={
+    "fp": "false positives (fp)", "fn": "false negatives (fn)", "tp": "true positives", "tn": "true negatives"}),
+    width="stretch")
+
+st.subheader("Does SMOTENC change the results?")
+st.markdown("""
+SMOTENC makes the two classes the same size in training (50% and 50%). The real share of positive cases is
+different, for example 27% for adults and 71% for toddlers. So SMOTENC could change the percentages that a
+model gives. To check this, all six models were trained again **without** SMOTENC, on the same 15 tests.
+
+The table shows the Brier score and the ECE for the age group chosen above, with and without SMOTENC.
+The numbers are almost the same. So the differences between the models do not come from SMOTENC.
+""")
+st.dataframe(smotenc.loc[group, ["brier with", "brier without", "ece with", "ece without"]].round(3).rename(columns={
+    "brier with": "Brier, with SMOTENC", "brier without": "Brier, without SMOTENC",
+    "ece with": "ECE, with SMOTENC", "ece without": "ECE, without SMOTENC"}), width="stretch")
+
 st.subheader("Trained on one source, tested on another")
 st.markdown("""
-Here a model learns from one dataset and is tested on a dataset collected by someone else. This shows
-if it still works on new data. The numbers are ROC-AUC (1.0 is perfect).
+Here a model learns from one dataset and is tested on a second dataset for the same age group. The numbers
+are ROC-AUC (1.0 is perfect).
 
 Toddlers: Thabtah (ASDTests) ↔ Saudi Arabia. Adults: UCI ↔ Kaggle.
+
+Please read these results with care:
+
+* The two toddler datasets use the same scoring rule. A model that has learned the rule on one works on the
+  other. So a high number here is expected.
+* The Kaggle adult data is **synthetic**. It was made by a computer from the UCI adult data, so it is not a
+  really new source. Its labels follow the scoring rule in only about 80% of the records.
 """)
 # one row for each train and test pair, one column for each model
 st.dataframe(cross.pivot_table(index=["train", "test"], columns="model", values="roc_auc", sort=False).round(3),
