@@ -1,11 +1,19 @@
+# streamlit is the library that builds the web page from this Python file. We call it "st" for short.
+# Example: st.title("Hello") shows a big heading with the word Hello.
 import streamlit as st
 
+# set_page_config sets the basic settings of the page. It must be the first Streamlit command in the file.
+# page_title is the text on the browser tab. layout="centered" keeps the text in a narrow middle column.
 st.set_page_config(page_title="About", layout="centered")
 
-# this page is text only
+# This page is text only. There is no model and no input here.
+# st.title shows the main heading at the top of the page.
 st.title("About this tool")
 
+# st.header shows the heading of a section. This section says what the tool is for.
 st.header("Purpose")
+# st.markdown shows formatted text. Example: **word** is shown in bold.
+# The three quote marks start and end a text that runs over many lines.
 st.markdown("""
 A formal autism diagnosis needs long assessments by specialists, and waiting lists are long.
 Short screening questionnaires help decide who should be referred. This tool combines such a
@@ -15,7 +23,10 @@ This tool is a **research demonstration**. The questionnaire score is the main r
 next to it to demonstrate how its reasoning can be made visible.
 """)
 
+# heading of the section about the data
 st.header("Data")
+# Show which datasets were used and how many records each one has.
+# A line that starts with * becomes a bullet point.
 st.markdown("""
 The models were trained on public, anonymised screening datasets collected through the
 ASDTests app by F. Thabtah:
@@ -33,7 +44,10 @@ Exact copies of a record and records with a missing or impossible age were remov
 The **Model Performance** page shows how many.
 """)
 
+# heading of the section about the method
 st.header("Method")
+# Show how the models were compared, what SMOTENC does and how the explanations are made.
+# *word* with one star on each side is shown in slanted letters.
 st.markdown("""
 Logistic Regression, Random Forest, XGBoost, LightGBM, the Explainable Boosting Machine (EBM)
 and TabPFN were compared in the same way for each age group. Care was taken that no information from the
@@ -49,7 +63,9 @@ this person. For the EBM these are the same numbers as the model's own scores, m
 person in the data.
 """)
 
+# heading of the section about the limits of the tool
 st.header("Limitations")
+# show the limits as a list of bullet points. Example: the labels are screening results, not diagnoses
 st.markdown("""
 * **The labels are screening results, not diagnoses.** In these datasets a person was labelled
   "ASD traits" when their questionnaire score was above the standard cut-off. The model has
@@ -60,7 +76,9 @@ st.markdown("""
 * A low result does not rule autism out. A high result does not confirm it.
 """)
 
+# heading of the section about privacy
 st.header("Privacy and responsible use")
+# show the rules for privacy and responsible use as bullet points
 st.markdown("""
 * Your answers are only used to make the result on the screen. They are never stored or logged.
 * The tool does not ask for a name or anything else that could identify a person.
@@ -69,7 +87,9 @@ st.markdown("""
 * The training data is public and anonymous. It was collected by other researchers.
 """)
 
+# heading of the section with the sources
 st.header("References")
+# show the five sources as a numbered list (lines that start with 1., 2., 3. and so on)
 st.markdown("""
 1. C. Allison, B. Auyeung and S. Baron-Cohen, "Toward brief 'red flags' for autism screening: the short Autism Spectrum Quotient and the short Quantitative Checklist in 1,000 cases and 3,000 controls," *J. Am. Acad. Child Adolesc. Psychiatry*, 51(2), 2012.
 2. F. Thabtah, "Autism spectrum disorder screening: machine learning adaptation and DSM-5 fulfillment," *Proc. ICMHI*, 2017.
